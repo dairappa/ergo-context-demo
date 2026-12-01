@@ -190,6 +190,7 @@ def setup_app_role():
         {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"], "Resource": "*"},
     ]}
     iam.put_role_policy(RoleName=APP_ROLE_NAME, PolicyName="app", PolicyDocument=json.dumps(policy))
+    time.sleep(20)  # a fresh inline policy takes ~20 s before Context honors it
     print(f"app role {APP_ROLE_NAME} ready")
 
 
