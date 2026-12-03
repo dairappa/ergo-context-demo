@@ -90,6 +90,7 @@ ask.py ── AgenticRetrieve ──┘   ── Converse ──> Bedrock global
 - **Glue カタログの自動同期で、テーブルや列の node が graph に入ることは確認できなかった。** connection と agent context は ACTIVE になり、CloudTrail では Glue が ingestion ロールの AssumeRole に成功していた。それでも、最初の agent context では作成（06:08 JST）から削除（06:22 JST）までの約 14 分間、作り直した現在の agent context では作成（06:22 JST）から 06:26 JST までの間、`SearchAgentContext` で `trx_hdr` などを検索して 0 件のままだった。そのため Context の `AgenticRetrieve` は「trx_hdr がデータソースとして登録されていない」と答えている（トランスクリプトの `answer` を参照）。
 - このデモで graph に入っている業務知識は、すべて **`StartTask(importDataDictionary)` で import した 4 node**（concept: プラチナ会員・関西・税込額、metric: 正味売上）から来ている。データ辞書のうち表の部分（列ごとの説明）は node にならず、「業務用語とルール」の箇条書きだけが node になった。
 - AgenticRetrieveStream、curation policy、trace 分析、ontology induction は試していない。
+- 2026-12-03 に Glue からの取り込みを再確認した結果と、そこから分かったことは [INSIGHTS.md](INSIGHTS.md) にまとめた。
 
 ## 動かし方
 
