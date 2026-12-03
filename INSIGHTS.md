@@ -14,7 +14,7 @@
 
 ### 理解
 
-- グラフは agent context ごとに 1 つある。
+- グラフは 1 つ（agent context）である。
 - ノードは大きく 2 種類ある。
   - **データノード**: ソース側にある物理的な実物。データベース、テーブル、列、ドキュメントなど。
   - **オントロジー型ノード**: Customer や Order のような業務概念。
@@ -40,8 +40,8 @@
 
 元のデモの agent context `ac-8841e51f09de4b32ba7be9caf6fb583b`（connection `conn-e65e343b1c044cddbbe3eda2d792695b`）で、次の順に進んだ。
 
-1. `StartTask(importDataDictionary)` を実行した（task `task-99bbf279c67c157f27c5c63f2c0e5c01`、12/02 06:23:50）。
-2. change set が 4 件できた。どれも `generatedBy=IMPORT_DATA_DICTIONARY_TASK` で、状態は PUBLISHED。
+1. `StartTask(importDataDictionary)` を実行した（task `task-99bbf279c67c157f27c5c63f2c0e5c01`、task の createdAt は 12/02 06:23:50）。
+2. change set が 4 件できた（時刻は各 change set の createdAt）。どれも `generatedBy=IMPORT_DATA_DICTIONARY_TASK` で、状態は PUBLISHED。
 
    | change set | 時刻 |
    |---|---|
@@ -78,7 +78,7 @@ v2 のリソース:
 **0 件の中身**（12/03 の各回で共通）:
 
 - `generatedBy=DATA_SOURCE_INGESTION` と `generatedBy=DATA_SOURCE_EXTRACTION` の change set は、DRAFT、PENDING、AUTHORIZED、SUPPRESSED、PUBLISHED、FAILED のどの状態でも 0 件だった。
-- 07:53 の最終確認では、accessControl（ACL_RESTRICTED / NO_ACL）ごとに全状態を引き直しても 0 件だった。この回はログファイルがなく、再確認時のメモ（TIMELINE.md）の記載による。
+- 07:53 の最終確認では、accessControl（ACL_RESTRICTED / NO_ACL）ごとに全状態を引き直しても 0 件だった。この回はログファイルがなく、再確認時の作業メモ（リポジトリ外の TIMELINE.md）の記載による。
 - テーブル名と列名（`cst_mst`、`trx_hdr`、`seg_cd`、`rgn`、`reg_dt`、`ord_dt`、`amt`、`oid`、`cid`、`ergo_context_demo`）の検索で、テーブルや列のノードは 1 件も返らなかった。
   - `ac-8841…` では、`amt` だけが 2 件ヒットした。中身は辞書由来の concept（税込額、正味売上）だった。
   - 「cst_mst 顧客マスタ table」などの AUTO / SEMANTIC 検索が返したのも、辞書由来の 4 node だけだった。
